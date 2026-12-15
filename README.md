@@ -128,11 +128,17 @@ The application itself remains configured to use MySQL.
 
 ## MySQL schema dump
 
-After applying migrations, create the required schema-only dump with:
+The repository includes [`database.sql`](database.sql), a schema-only MySQL dump. It contains table definitions and constraints, not local account/customer data. To rebuild the schema, create an empty `insurance_db` database and import the dump from Command Prompt:
+
+    mysql -u insurance_user -p insurance_db < database.sql
+
+Then generate synthetic sample records using `python manage.py seed_demo`. Alternatively, create the schema through migrations with `python manage.py migrate` and then run `python manage.py seed_demo`.
+
+To regenerate the schema-only dump on Windows, run:
 
     .\scripts\export_schema.ps1
 
-Demo data is created with seed_demo. The export script reads local MySQL settings from .env and writes schema-only SQL. Keep real customer records and credentials out of this public repository.
+The export script reads local MySQL settings from `.env`. Keep real customer records and credentials out of this public repository.
 
 ## Public GitHub repository
 

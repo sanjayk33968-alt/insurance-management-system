@@ -67,7 +67,7 @@ The work provided practical experience with Django models, relationships and mig
 
 ## 7. Submission status
 
-The application is configured for local MySQL use. Ten supplied desktop screenshots and the YouTube demo link are included in the public repository; mobile screenshots are still needed to complete the internship's desktop-and-mobile requirement. The demo is linked from the repository README. A live deployment, generated MySQL schema dump, and the internship blog submission are separate steps and are not claimed as complete here.
+The application is configured for local MySQL use. A schema-only `database.sql`, ten supplied desktop screenshots, and the YouTube demo link are included in the public repository. Synthetic data can be created with the `seed_demo` command. Mobile screenshots are still needed to complete the internship's desktop-and-mobile requirement. A live deployment and the internship blog submission remain separate steps and are not claimed as complete here.
 
 **Task page:** https://www.freeinternships.in/blog/
 

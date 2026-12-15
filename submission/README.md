@@ -7,6 +7,12 @@ This folder contains the project report, screenshot gallery, and demo link for t
 - [Project report (PDF)](PROJECT_REPORT.pdf)
 - [Editable report source (Markdown)](../PROJECT_REPORT.md)
 
+## Database dump
+
+- [`database.sql`](../database.sql) contains the MySQL schema only and excludes local user/customer rows.
+- To populate a clean database with synthetic demo records, run `python manage.py seed_demo` after setting up the schema.
+- Re-create the schema dump on Windows with `scripts/export_schema.ps1`.
+
 ## Screenshots
 
 The internship brief asks for at least seven screenshots covering desktop and mobile views. Ten desktop captures have been supplied and are embedded in the root README so they are visible on the repository home page. The mobile views are still pending.
