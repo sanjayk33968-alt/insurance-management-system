@@ -67,6 +67,8 @@ The work provided practical experience with Django models, relationships and mig
 
 ## 7. Submission status
 
-The application is configured for local MySQL use. A public GitHub repository, screenshot set, and YouTube demonstration link are submission items to be added when available. The demo video should be 3–5 minutes and show the application workflows, source repository, and database structure. A live deployment and the internship blog submission are separate steps. No live deployment or video URL is claimed in this report.
+The application is configured for local MySQL use. Ten supplied desktop screenshots and the YouTube demo link are included in the public repository; mobile screenshots are still needed to complete the internship's desktop-and-mobile requirement. The demo is linked from the repository README. A live deployment, generated MySQL schema dump, and the internship blog submission are separate steps and are not claimed as complete here.
 
 **Task page:** https://www.freeinternships.in/blog/
+
+**YouTube demo:** https://www.youtube.com/watch?v=LI_qvhTGSl4

@@ -5,6 +5,36 @@ Task page: https://www.freeinternships.in/blog/
 
 Insurance policy, customer, claim, premium, agent, commission, renewal, and reporting application.
 
+## Demo video
+
+[Watch the Insurance Management System demo on YouTube](https://www.youtube.com/watch?v=LI_qvhTGSl4)
+
+[![Watch the project demo](https://img.youtube.com/vi/LI_qvhTGSl4/hqdefault.jpg)](https://www.youtube.com/watch?v=LI_qvhTGSl4)
+
+## Screenshots
+
+The supplied screenshots are displayed below and stored in [`submission/screenshots`](submission/screenshots/). These ten captures show desktop layouts; mobile screenshots are still needed to complete the internship's desktop-and-mobile screenshot requirement.
+
+| Agent sign-in | Manager overview |
+| --- | --- |
+| <img src="submission/screenshots/01-agent-sign-in-desktop.png" width="420" alt="Agent sign-in page"> | <img src="submission/screenshots/02-manager-dashboard-overview-desktop.png" width="420" alt="Manager dashboard overview"> |
+
+| Manager activity and payments | Manager claims and team |
+| --- | --- |
+| <img src="submission/screenshots/03-manager-dashboard-chart-and-payments-desktop.png" width="420" alt="Manager dashboard chart and premium follow-ups"> | <img src="submission/screenshots/04-manager-dashboard-claims-and-team-desktop.png" width="420" alt="Manager dashboard claims and agent performance"> |
+
+| Policy form, top | Policy form, lower section |
+| --- | --- |
+| <img src="submission/screenshots/05-policy-create-form-top-desktop.png" width="420" alt="Create policy form, top section"> | <img src="submission/screenshots/06-policy-create-form-bottom-desktop.png" width="420" alt="Create policy form, lower section"> |
+
+| Customer overview | Customer activity |
+| --- | --- |
+| <img src="submission/screenshots/07-customer-dashboard-overview-desktop.png" width="420" alt="Customer dashboard overview"> | <img src="submission/screenshots/08-customer-dashboard-activity-desktop.png" width="420" alt="Customer dashboard activity"> |
+
+| Agent overview | Agent activity |
+| --- | --- |
+| <img src="submission/screenshots/09-agent-dashboard-overview-desktop.png" width="420" alt="Agent dashboard overview"> | <img src="submission/screenshots/10-agent-dashboard-activity-desktop.png" width="420" alt="Agent dashboard activity"> |
+
 ## Stack
 
 Python 3.14 Â· Django 6.1.4 Â· Django REST Framework Â· MySQL 8 Â· HTML/CSS Â· Bootstrap 5 Â· JavaScript Â· Chart.js Â· ReportLab Â· OpenPyXL
@@ -113,4 +143,4 @@ After signing in with the GitHub CLI, create and push the public repository from
 
 ## Internship submission
 
-The 1–2 page project report is available in [`submission/PROJECT_REPORT.pdf`](submission/PROJECT_REPORT.pdf), with its editable source in [`PROJECT_REPORT.md`](PROJECT_REPORT.md). The screenshot checklist and video/repository links are tracked in [`submission/README.md`](submission/README.md). At least seven desktop/mobile screenshots and the 3–5 minute YouTube demo link will be added after they are supplied. Deploy through a hosting account you control, then submit the repository and video through https://www.freeinternships.in/blog/.
+The 1–2 page project report is available in [`submission/PROJECT_REPORT.pdf`](submission/PROJECT_REPORT.pdf), with its editable source in [`PROJECT_REPORT.md`](PROJECT_REPORT.md). The ten supplied desktop screenshots and YouTube demo link are displayed above and documented in [`submission/README.md`](submission/README.md). Mobile view screenshots are still needed to complete the desktop-and-mobile requirement. Deploy through a hosting account you control, then submit the repository and video through https://www.freeinternships.in/blog/.
