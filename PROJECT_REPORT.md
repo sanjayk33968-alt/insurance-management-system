@@ -1,18 +1,72 @@
 # Insurance Management System — Project Report
 
-**Task:** PY-FN-005 · **Student code:** DAS-FN-005 · **Industry:** Insurance
+**Internship task:** PY-FN-005 | **Student code:** DAS-FN-005 | **Organization:** Data Alcott Systems | **Domain:** Insurance | **Date:** 15 December 2026
 
-## Objective
-Build an insurance management platform to organize policies, customers, claims, premiums, agents, renewals, and reports.
+## 1. Project objective
 
-## Technology
-Python 3.14, Django 6.1.4, Django REST Framework, MySQL 8, Bootstrap 5, HTML/CSS, JavaScript, Chart.js, ReportLab, and OpenPyXL. PyMySQL provides a pure-Python fallback when the native MySQL driver is blocked on Windows.
+The Insurance Management System is a web application developed for the Python Full Stack internship task. Its objective is to organize common insurance operations in one place: insurance products and policies, customers, agents, claims, premium payments, renewals, commissions, and reports. The implementation follows the task’s Django and MySQL direction and includes separate customer, agent, and manager experiences.
 
-## Features
-Insurance companies and products; policies across life, health, auto, property, travel, and business; customer/policyholder records; claims with staff review, payment, and documents; premium status and due-date tracking; agents, licenses, and automatically calculated commissions; renewal management and reminders; dashboard analytics; PDF/Excel reports for policies, claims, payments, commissions, agents, and renewals; authenticated pages, admin, and REST endpoints.
+## 2. Technology stack
 
-## Database design
-The relational models are InsuranceCompany, InsuranceProduct, Policy, PolicyHolder, Agent, Claim, ClaimDocument, PremiumPayment, Commission, and PolicyRenewal. Django's built-in user model supports authentication and links customer and agent records.
+- **Language and web framework:** Python 3.14 and Django 6.1.4
+- **API:** Django REST Framework
+- **Database:** MySQL 8 through Django ORM and migrations; MySQL Workbench can be used to inspect and administer the local database
+- **Interface:** HTML5, CSS3, Bootstrap 5, and JavaScript
+- **Dashboard charts:** Chart.js
+- **Exports:** ReportLab for PDF and OpenPyXL for Excel
+- **Windows database driver:** mysqlclient where available, with PyMySQL as the pure-Python compatibility option
 
-## Learning outcomes
-Practiced Django models and migrations, MySQL relationships, CRUD pages, REST APIs, file uploads, email reminders, dashboard charts, PDF/Excel reports, environment-based configuration, and repository documentation.
+## 3. Implemented features
+
+### Policy and customer management
+
+Managers can create, view, update, search, filter, and delete policies. Policy records connect a customer, an insurance company, and an optional agent; they also store policy type, coverage amount, premium, payment frequency, term dates, next due date, and status. Supported policy types are life, health, auto, property, travel, and business. Company and product records are managed separately. Customer policyholder records hold contact and personal details.
+
+### Claims processing
+
+Customers can submit claims against their own policies and upload supporting documents. Managers can review claims, add notes, approve or reject them, record an approved amount, and mark an approved claim as paid with payment date and reference. Agents can see claims for their assigned policies.
+
+### Premiums, renewals, and agents
+
+Premium payment records track policy, amount, due/payment date, method, transaction reference, receipt number, and status. Managers can update payment status. Renewal records track renewal dates and premium changes; a renewal action updates the policy. A reminder management command selects upcoming premium and renewal dates and sends through Django’s configured email backend. Daily scheduling can be configured on Windows.
+
+Agent records include company affiliation, license details, contact information, and commission rate. When an agent is assigned to a policy, the commission is calculated from the policy premium and rate. Unpaid commissions are recalculated if the premium changes; paid commission values are preserved.
+
+### Dashboards, reports, and API
+
+The dashboard presents role-specific counts and follow-ups, policy mix charts, due premiums, claims, and agent performance. Managers can export policies, claims, payments, commissions, agents, and renewals as PDF or Excel files. Authenticated REST endpoints cover the principal company, product, policy, customer, claim, claim-document, payment, agent, commission, and renewal records.
+
+## 4. Database design
+
+The relational data model uses Django’s built-in user account for authentication and associates domain records through foreign keys and one-to-one relationships:
+
+| Entity | Purpose and relationships |
+| --- | --- |
+| InsuranceCompany | Insurer reference for products, agents, and policies |
+| InsuranceProduct | Product catalog entry owned by a company |
+| Policy | Coverage record linked to a customer, company, and optional agent |
+| PolicyHolder | Customer profile linked to an account and policy |
+| Agent | Agent profile linked to an account and insurance company |
+| Claim | Claim linked to a policy and customer; stores review and payment outcome |
+| ClaimDocument | Uploaded evidence linked to a claim |
+| PremiumPayment | Payment record linked to a policy |
+| Commission | Agent-policy commission; one record per agent and policy |
+| PolicyRenewal | Renewal history and new premium linked to a policy |
+
+Django migrations define the schema. Demo records are generated by the `seed_demo` management command. The repository also documents a schema-only MySQL dump command; the generated dump is a separate submission file.
+
+## 5. Access control and validation
+
+Sign-in routes are separate for customers, agents, and managers. Customer and agent registration are separate, while manager accounts are staff-created. Customer and agent list/detail views and API querysets are scoped to their own policies and related records. Non-staff accounts cannot manage shared records, and a customer cannot submit a claim against another customer's policy. Django form validation and model constraints validate submitted data; authenticated API access is required.
+
+## 6. Testing and learning outcomes
+
+The project includes 13 Django workflow tests for policy CRUD and filtering, commission calculation, claim review and payment, document uploads, renewals, payment actions, due-date reminders, report exports, API authentication, account data isolation, sign-up, and role-specific dashboards. The suite can be run with `python manage.py test policies --settings=insurance.test_settings`.
+
+The work provided practical experience with Django models, relationships and migrations; MySQL configuration; authentication and role-based data access; CRUD interfaces; REST serialization; file uploads; scheduled reminder workflows; dashboard analytics; and PDF/Excel generation. It also reinforced the importance of keeping customer and agent records separate and testing access boundaries as well as normal workflows.
+
+## 7. Submission status
+
+The application is configured for local MySQL use. A public GitHub repository, screenshot set, and YouTube demonstration link are submission items to be added when available. The demo video should be 3–5 minutes and show the application workflows, source repository, and database structure. A live deployment and the internship blog submission are separate steps. No live deployment or video URL is claimed in this report.
+
+**Task page:** https://www.freeinternships.in/blog/

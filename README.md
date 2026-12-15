@@ -113,4 +113,4 @@ After signing in with the GitHub CLI, create and push the public repository from
 
 ## Internship submission
 
-Add at least seven desktop/mobile screenshots, the 1â€“2 page project report, and the 3â€“5 minute demo video. Deploy through a hosting account you control, then submit the repository and video through https://www.freeinternships.in/blog/.
+The 1–2 page project report is available in [`submission/PROJECT_REPORT.pdf`](submission/PROJECT_REPORT.pdf), with its editable source in [`PROJECT_REPORT.md`](PROJECT_REPORT.md). The screenshot checklist and video/repository links are tracked in [`submission/README.md`](submission/README.md). At least seven desktop/mobile screenshots and the 3–5 minute YouTube demo link will be added after they are supplied. Deploy through a hosting account you control, then submit the repository and video through https://www.freeinternships.in/blog/.
