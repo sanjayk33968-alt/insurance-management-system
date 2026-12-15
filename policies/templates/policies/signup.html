@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Create account · Insurance Management System{% endblock %}
+{% block content %}
+<div class="signup-shell">
+  <section class="signup-heading"><span class="eyebrow">{% if signup_role == "agent" %}AGENT REGISTRATION{% else %}CUSTOMER REGISTRATION{% endif %}</span><h1>{% if signup_role == "agent" %}Create an agent account{% elif signup_role == "customer" %}Create a customer account{% else %}Create an account{% endif %}</h1><p>{% if signup_role == "agent" %}Register your agent profile. Staff will assign policies to your account.{% else %}Register as a customer to access policies assigned to you and submit claims.{% endif %} Your records are limited to your account and authorized staff.</p></section>
+  <form method="post" class="content-card signup-form" novalidate>{% csrf_token %}
+    {% if form.non_field_errors %}<div class="alert alert-danger">{{ form.non_field_errors }}</div>{% endif %}
+    <div class="row g-3">
+      {% for field in form %}<div class="col-md-6 signup-field{% if field.name in 'company phone address license_number license_expiry' %} agent-only{% endif %}" data-field="{{ field.name }}"><label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% if field.help_text %}<div class="form-text">{{ field.help_text|safe }}</div>{% endif %}{% for error in field.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}</div>{% endfor %}
+    </div>
+    <div class="d-flex flex-wrap gap-2 align-items-center mt-4"><button class="btn btn-primary">Create account</button><a class="btn btn-outline-secondary" href="/login/">Back to sign in</a></div>
+    <p class="signup-note">Manager accounts are created by authorized staff and cannot be registered here.</p>
+  </form>
+</div>
+{% endblock %}
+{% block scripts %}<script>
+const accountType=document.querySelector('[name="account_type"]');
+function updateAccountFields(){document.querySelectorAll('.agent-only').forEach((element)=>{element.hidden=accountType.value!=='agent';});}
+if(accountType){accountType.addEventListener('change',updateAccountFields);updateAccountFields();}
+</script>{% endblock %}

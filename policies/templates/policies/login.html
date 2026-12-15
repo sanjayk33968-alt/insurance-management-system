@@ -1,1 +1,22 @@
-{% extends "base.html" %}{% block content %}<div class="login-wrap"><section class="panel"><p class="eyebrow">INSURANCE MANAGEMENT</p><h1 class="h3 mb-4">Sign in</h1><form method="post">{% csrf_token %}{{ form.as_p }}<input type="hidden" name="next" value="{{ next }}"><button class="btn btn-success w-100">Sign in</button></form><p class="small text-secondary mt-3">Sign in with an authorized account.</p></section></div>{% endblock %}
+{% extends "base.html" %}
+{% block title %}Sign in · Insurance Management System{% endblock %}
+{% block content %}
+<div class="login-layout">
+  <section class="login-intro"><div class="login-emblem">I</div><p class="eyebrow eyebrow-light">INSURANCE OPERATIONS</p><h1>Clarity for every policy.</h1><p>Separate workspaces for customers, agents, and managers.</p><div class="login-highlights"><span>✓ Customer portal</span><span>✓ Agent workspace</span><span>✓ Manager console</span></div></section>
+  <section class="login-main">
+    <div class="login-card"><span class="card-kicker">WELCOME BACK</span><h2>Insurance Management System</h2><p class="login-subtitle">Choose your account portal to sign in.</p><div class="portal-switch"><a class="{% if login_role == 'customer' %}selected{% endif %}" href="/login/customer/">Customer sign-in</a><a class="{% if login_role == 'agent' %}selected{% endif %}" href="/login/agent/">Agent sign-in</a><a class="{% if login_role == 'staff' %}selected{% endif %}" href="/login/manager/">Manager sign-in</a></div><div class="signup-links"><a href="/signup/customer/">Customer sign-up <span>→</span></a><a href="/signup/agent/">Agent registration <span>→</span></a></div><p class="manager-signup-note">Manager accounts are created by authorized staff; there is no public manager sign-up.</p>
+      <form method="post" class="login-form">{% csrf_token %}{{ form.as_p }}<input type="hidden" name="next" value="{{ next }}"><button class="btn btn-primary w-100">Sign in <span aria-hidden="true">→</span></button></form>
+      {% if form.non_field_errors %}<div class="login-error">{{ form.non_field_errors }}</div>{% elif form.errors %}<div class="login-error">Please check your username and password.</div>{% endif %}
+      <div class="demo-heading"><span>DEMO ACCOUNTS</span><small>Local demonstration only</small></div>
+      <div class="demo-account-list">
+        <div class="demo-account"><span class="demo-avatar avatar-customer">C</span><span class="demo-copy"><strong>Customer</strong><small>demo_customer</small></span><span class="demo-password">CustomerDemo123!</span></div>
+        <div class="demo-account"><span class="demo-avatar avatar-customer">C</span><span class="demo-copy"><strong>Customer 2</strong><small>demo_customer2</small></span><span class="demo-password">CustomerDemo123!</span></div>
+        <div class="demo-account"><span class="demo-avatar avatar-agent">A</span><span class="demo-copy"><strong>Insurance agent</strong><small>demo_agent</small></span><span class="demo-password">AgentDemo123!</span></div>
+        <div class="demo-account"><span class="demo-avatar avatar-agent">A</span><span class="demo-copy"><strong>Insurance agent 2</strong><small>demo_agent2</small></span><span class="demo-password">AgentDemo123!</span></div>
+        <div class="demo-account"><span class="demo-avatar avatar-manager">M</span><span class="demo-copy"><strong>Manager / administrator</strong><small>demo_manager</small></span><span class="demo-password">ManagerDemo123!</span></div>
+      </div>
+      <p class="demo-warning">These shared demo passwords are only for local review. Change them before any public deployment.</p>
+    </div>
+  </section>
+</div>
+{% endblock %}

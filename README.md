@@ -15,8 +15,9 @@ Django uses mysqlclient when its native driver loads. On Windows environments th
 
 - Insurance company, product, and policy management for life, health, auto, property, travel, and business policies.
 - Customer and policyholder records; agent profiles, license details, and commission rates.
-- Claim submission, staff review, approve/reject workflow, payment records, and supporting document uploads.
-- Premium payment tracking, due dates, status, transaction details, and receipt numbers.
+- Customer claim submission and supporting document uploads; staff can move a claim through review, approve or reject it, then record its payment.
+- Premium payment tracking with staff actions to mark a payment paid, overdue, or cancelled, plus due dates, transaction details, and receipt numbers.
+- Staff policy status actions; record lists include relevant details, search, and status or policy-type filters.
 - Policy renewal records, renewal action, and due-date reminders.
 - Automatic agent commission calculation when a policy is assigned to an agent (premium Ã— commission rate); unpaid commissions update when the policy premium changes.
 - Dashboard counts, policy type chart, payment due list, recent claims, and agent performance.
@@ -52,7 +53,21 @@ Initialize the schema, create a staff login, add synthetic demo records, then ru
     python manage.py seed_demo
     python manage.py runserver
 
-Open http://127.0.0.1:8000/ and sign in with the account created by createsuperuser. Synthetic demo user: demo_customer / ChangeMe123! Do not use that password for a live deployment.
+Open http://127.0.0.1:8000/ and sign in with the account created by createsuperuser, or use one of the local synthetic accounts listed on the login page:
+
+| Role | Username | Password |
+| --- | --- | --- |
+| Customer | `demo_customer` | `CustomerDemo123!` |
+| Customer | `demo_customer2` | `CustomerDemo123!` |
+| Agent | `demo_agent` | `AgentDemo123!` |
+| Agent | `demo_agent2` | `AgentDemo123!` |
+| Administrator | `demo_manager` | `ManagerDemo123!` |
+
+These are shared local demo credentials. Change or remove them before any public deployment.
+
+## Sign-up and account access
+
+Customer and agent registration use separate routes: `/signup/customer/` and `/signup/agent/`. Sign-in routes are `/login/customer/`, `/login/agent/`, and `/login/manager/`; each rejects accounts from the other roles. Manager accounts are created by authorized staff only. Agent sign-up requires an active insurance company, contact details, and license details. After registration, agents can see only policies assigned to them and the related records. Customers can see their own policies, policyholder profile, claims, payments, and renewals, and can submit claims and upload documents for their own policies. Staff accounts can manage all records and review claims. Non-staff accounts cannot create, edit, or delete shared management records. These checks apply to both the web pages and REST API.
 
 ## Reports and API
 
